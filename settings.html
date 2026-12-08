@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101b3c"><link rel="icon" href="images/brand-mark.svg" type="image/svg+xml">
+  <title>Settings | Web Management Environment with Integrated Management Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="settings">
+  <div class="app-overlay"></div><aside class="app-sidebar">
+    <div class="sidebar-brand"><a class="brand" href="dashboard.html"><span class="brand-mark"><i class="bi bi-grid-1x2-fill"></i></span><span>Manage<span class="brand-dot">.</span></span></a></div>
+    <div class="sidebar-caption">Workspace</div><nav class="sidebar-nav">
+      <a class="sidebar-link" href="dashboard.html"><i class="bi bi-grid"></i>Overview</a><a class="sidebar-link" href="users.html"><i class="bi bi-people"></i>Users</a><a class="sidebar-link" href="employees.html"><i class="bi bi-person-badge"></i>Employees</a><a class="sidebar-link" href="services.html"><i class="bi bi-box-seam"></i>Services</a><a class="sidebar-link" href="tasks.html"><i class="bi bi-check2-square"></i>Tasks</a><a class="sidebar-link" href="reports.html"><i class="bi bi-bar-chart-line"></i>Reports</a>
+    </nav><div class="sidebar-caption">Workspace tools</div><nav class="sidebar-nav"><a class="sidebar-link active" href="settings.html"><i class="bi bi-sliders"></i>Settings</a></nav>
+    <div class="sidebar-bottom"><div class="sidebar-help"><i class="bi bi-life-preserver"></i><span><strong>Need a hand?</strong>Your workspace is ready.</span></div><a class="sidebar-link sidebar-logout" href="login.html" data-logout><i class="bi bi-box-arrow-left"></i>Sign out</a></div>
+  </aside>
+  <main class="app-main"><header class="topbar"><div class="topbar-left"><button class="icon-button sidebar-toggle" data-sidebar-toggle aria-label="Toggle navigation"><i class="bi bi-list"></i></button><div><h2 class="topbar-title" data-page-title>Settings</h2><div class="breadcrumb-line">Workspace <span> / Settings</span></div></div></div><div class="topbar-actions"><div class="topbar-search"><i class="bi bi-search"></i><input class="form-control" type="search" placeholder="Search anything..." data-global-search aria-label="Search management records"></div><button class="icon-button" aria-label="Notifications"><i class="bi bi-bell"></i><span class="notification-dot"></span></button><div class="topbar-user"><span class="avatar" data-profile-initials>OB</span><div><strong data-profile-name>Olivia Bennett</strong><small>Administrator</small></div></div></div></header>
+    <div class="page-content"><div class="page-heading"><div><h1>Workspace settings</h1><p>Manage your profile and personalize the workspace.</p></div></div>
+      <div class="row g-3">
+        <div class="col-xl-8">
+          <section class="panel preference-card mb-3"><div class="panel-heading"><div><h2>Admin profile</h2><p>Your account information and regional preferences</p></div><i class="bi bi-person-circle text-primary fs-5"></i></div>
+            <div class="d-flex align-items-center gap-3 mb-4"><div class="profile-avatar" data-profile-initials>OB</div><div><strong class="d-block" data-profile-name>Olivia Bennett</strong><span class="small-muted" data-profile-email>admin@example.com</span></div></div>
+            <form id="profile-form"><div class="row g-3"><div class="col-md-6"><label class="form-label" for="profile-name">Full name</label><input class="form-control" id="profile-name" required></div><div class="col-md-6"><label class="form-label" for="profile-email">Email address</label><input class="form-control" id="profile-email" type="email" required></div><div class="col-md-6"><label class="form-label" for="profile-timezone">Timezone</label><select class="form-select" id="profile-timezone"><option value="America/New_York">Eastern Time (US &amp; Canada)</option><option value="America/Chicago">Central Time (US &amp; Canada)</option><option value="America/Denver">Mountain Time (US &amp; Canada)</option><option value="America/Los_Angeles">Pacific Time (US &amp; Canada)</option><option value="Europe/London">London</option><option value="Asia/Kolkata">India Standard Time</option><option value="UTC">UTC</option></select></div><div class="col-12 d-flex justify-content-end"><button class="btn btn-primary px-4" type="submit">Save profile</button></div></div></form>
+          </section>
+          <section class="panel preference-card"><div class="panel-heading"><div><h2>Notifications</h2><p>Choose which workspace updates you receive</p></div><i class="bi bi-bell text-primary fs-5"></i></div>
+            <div class="preference-row"><div><strong>Email updates</strong><small>Receive important workspace updates by email.</small></div><div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="email_notifications" data-preference></div></div>
+            <div class="preference-row"><div><strong>Task reminders</strong><small>Get notified about assigned and due tasks.</small></div><div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="task_notifications" data-preference></div></div>
+            <div class="preference-row"><div><strong>Activity summaries</strong><small>Receive a summary of recent team activity.</small></div><div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="activity_notifications" data-preference></div></div>
+          </section>
+        </div>
+        <div class="col-xl-4">
+          <section class="panel preference-card mb-3"><div class="panel-heading"><div><h2>Interface</h2><p>Adjust your workspace display</p></div><i class="bi bi-display text-primary fs-5"></i></div>
+            <div class="preference-row"><div><strong>Compact layout</strong><small>Save space with a condensed display.</small></div><div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="compact_mode" data-preference></div></div>
+            <div class="preference-row"><div><strong>Theme</strong><small>Workspace appearance</small></div><span class="badge rounded-pill text-bg-light">Light</span></div>
+          </section>
+          <section class="panel preference-card"><div class="panel-heading"><div><h2>Data storage</h2><p>Secure workspace persistence</p></div><i class="bi bi-database-gear text-primary fs-5"></i></div><p class="small-muted lh-lg">Workspace records and settings are stored in your configured MySQL database. Changes are sent to the Flask API over your authenticated session.</p><span class="status-badge status-active">MySQL connected through Flask</span></section>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script><script src="js/script.js"></script>
+</body>
+</html>
