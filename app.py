@@ -81,16 +81,12 @@ def create_app(test_config=None):
     ):
         app.register_blueprint(blueprint)
 
+    # Home Page
     @app.get("/")
     def home():
-        if session.get("admin_id"):
-            return redirect(url_for("frontend", filename="dashboard.html"))
+        return redirect(url_for("frontend", filename="index.html"))
 
-        if session.get("customer_id"):
-            return redirect(url_for("frontend", filename="user-dashboard.html"))
-
-        return redirect(url_for("frontend", filename="login.html"))
-
+    # Frontend Pages
     @app.get("/<path:filename>")
     def frontend(filename):
         base_dir = Path(BASE_DIR).resolve()
@@ -108,25 +104,39 @@ def create_app(test_config=None):
         is_admin = bool(session.get("admin_id"))
         is_customer = bool(session.get("customer_id"))
 
+        # Admin pages
         if filename in PROTECTED_PAGES and not is_admin:
             if is_customer:
-                return redirect(url_for("frontend", filename="user-dashboard.html"))
+                return redirect(
+                    url_for("frontend", filename="user-dashboard.html")
+                )
             return redirect(url_for("frontend", filename="login.html"))
 
+        # Customer pages
         if filename in CUSTOMER_PAGES and not is_customer:
             if is_admin:
-                return redirect(url_for("frontend", filename="dashboard.html"))
+                return redirect(
+                    url_for("frontend", filename="dashboard.html")
+                )
             return redirect(url_for("frontend", filename="user-login.html"))
 
+        # Login page protection
         if filename == "login.html" and is_customer:
-            return redirect(url_for("frontend", filename="user-dashboard.html"))
+            return redirect(
+                url_for("frontend", filename="user-dashboard.html")
+            )
 
         if filename in {"user-login.html", "user-register.html"}:
             if is_customer:
-                return redirect(url_for("frontend", filename="user-dashboard.html"))
+                return redirect(
+                    url_for("frontend", filename="user-dashboard.html")
+                )
             if is_admin:
-                return redirect(url_for("frontend", filename="dashboard.html"))
+                return redirect(
+                    url_for("frontend", filename="dashboard.html")
+                )
 
+        # Allow only valid frontend files and assets
         if (
             filename not in PUBLIC_PAGES
             and filename not in PROTECTED_PAGES
@@ -140,6 +150,7 @@ def create_app(test_config=None):
 
         return send_from_directory(str(base_dir), filename)
 
+    # Database Health Check
     @app.get("/api/health")
     def health():
         try:
@@ -154,6 +165,7 @@ def create_app(test_config=None):
             "database": "connected",
         }
 
+    # API Error Handler
     @app.errorhandler(APIError)
     def handle_api_error(exc):
         return error(exc.message, exc.status_code)
@@ -161,7 +173,9 @@ def create_app(test_config=None):
     @app.errorhandler(IntegrityError)
     def handle_integrity_error(exc):
         app.logger.info("Database constraint conflict: %s", exc)
-        return error("That change conflicts with an existing record.", 409)
+        return error(
+            "That change conflicts with an existing record.", 409
+        )
 
     @app.errorhandler(MySQLError)
     def handle_database_error(exc):
@@ -178,12 +192,17 @@ def create_app(test_config=None):
     def handle_unexpected_error(exc):
         app.logger.exception("Unhandled application error")
         if request.path.startswith("/api/"):
-            return error("An unexpected server error occurred.", 500)
+            return error(
+                "An unexpected server error occurred.", 500
+            )
         return "An unexpected server error occurred.", 500
 
+    # Security Headers
     @app.after_request
     def add_security_headers(response):
-        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault(
+            "X-Content-Type-Options", "nosniff"
+        )
         response.headers.setdefault("X-Frame-Options", "DENY")
         response.headers.setdefault(
             "Referrer-Policy", "strict-origin-when-cross-origin"
@@ -194,6 +213,7 @@ def create_app(test_config=None):
         )
         return response
 
+    # Create Admin Command
     @app.cli.command("create-admin")
     @click.option("--email", prompt=True, help="Admin email address")
     @click.option("--name", prompt=True, help="Admin display name")
@@ -205,21 +225,31 @@ def create_app(test_config=None):
             raise click.BadParameter("Enter a valid email address.")
 
         if not name or len(name) > 120:
-            raise click.BadParameter("Name must contain 1 to 120 characters.")
+            raise click.BadParameter(
+                "Name must contain 1 to 120 characters."
+            )
 
-        if fetch_one("SELECT id FROM admins WHERE email = %s", (email,)):
-            raise click.ClickException("This admin email already exists.")
+        if fetch_one(
+            "SELECT id FROM admins WHERE email = %s", (email,)
+        ):
+            raise click.ClickException(
+                "This admin email already exists."
+            )
 
         password = getpass("Password (at least 12 characters): ")
         confirmation = getpass("Confirm password: ")
 
         if len(password) < 12:
-            raise click.ClickException("Password must contain at least 12 characters.")
+            raise click.ClickException(
+                "Password must contain at least 12 characters."
+            )
 
         if password != confirmation:
             raise click.ClickException("Passwords do not match.")
 
-        password_hash = generate_password_hash(password, method="scrypt")
+        password_hash = generate_password_hash(
+            password, method="scrypt"
+        )
 
         execute(
             """
